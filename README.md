@@ -23,4 +23,4 @@ Built on VMware Workstation Pro (`10.10.10.0/24` NAT network):
 
 | Day | Scenario | MITRE ATT&CK | Stack | Report |
 | :--- | :--- | :--- | :--- | :--- |
-| 01 | Fake System File in Temp & Registry Run Key Persistence | `T1036.005`, `T1547.001` | Sysmon, SPL, KQL | [View Writeup](daily-hunt\day-01-temp-dropper-run-key) |
+| 01 | Fake System File in Temp & Registry Run Key Persistence | `T1036.005`, `T1547.001` | Sysmon, SPL, KQL | [View Writeup](daily-hunt/day-01-temp-dropper-run-key) |
