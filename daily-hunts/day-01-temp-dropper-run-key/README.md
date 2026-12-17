@@ -49,6 +49,7 @@ I ran a PowerShell attack simulation on my `VC01` test VM that did three things:
 
 ![Process Lineage in Splunk](Images/2.png)
 
+##### NOTE : Process chain screenshot is from the Dec 16 run; Registry and rule validation screenshots are from the Dec 17 re-run (powershell.exe PID 7620).
 ---
 
 ## 3. Detection Queries
