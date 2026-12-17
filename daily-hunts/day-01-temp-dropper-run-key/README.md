@@ -34,7 +34,7 @@ I ran a PowerShell attack simulation on my `VC01` test VM that did three things:
   index=sysmon host="VC01*" TargetObject="*"
   ```
 
-![Registry Run Key in Splunk](Images/01_registry_targetobject.png)
+![Registry Run Key in Splunk](Images/1.png)
 
 ### Process Chain (`EventCode=1`)
 - **User:** `VC01\VC01`
@@ -47,7 +47,7 @@ I ran a PowerShell attack simulation on my `VC01` test VM that did three things:
   "C:\Users\VC01\AppData\Local\Temp\svchost_update.exe" /c whoami /all > "C:\Users\VC01\AppData\Local\Temp\recon.txt"
   ```
 
-![Process Lineage in Splunk](Images/02_process_lineage.png)
+![Process Lineage in Splunk](Images/2.png)
 
 ---
 
@@ -63,7 +63,7 @@ index=sysmon ((EventCode=11 TargetFilename="*\\AppData\\Local\\Temp\\*") OR (Eve
 | table _time, host, User, EventCode, Image, TargetFilename, CommandLine
 ```
 
-![Temp Staging Rule Results](Images/03_splunk_temp_rule.png)
+![Temp Staging Rule Results](Images/3.png)
 
 **Rule 2: Any change to a `CurrentVersion\Run` or `RunOnce` key**
 ```spl
@@ -71,7 +71,7 @@ index=sysmon EventCode=13 TargetObject="*\\CurrentVersion\\Run*"
 | table _time, host, User, Image, TargetObject, Details
 ```
 
-![Registry Run Key Rule Results](Images/04_splunk_reg_rule.png)
+![Registry Run Key Rule Results](Images/4.png)
 
 ### Microsoft Defender XDR KQL
 
