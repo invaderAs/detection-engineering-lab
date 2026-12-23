@@ -62,4 +62,51 @@ Isolated multi-VM home lab running on **VMware Workstation Pro (`10.10.10.0/24`)
 | :--- | :--- | :--- | :--- |
 | **`SIEM01`** | Splunk Enterprise | `index=sysmon`, `index=windows` | 🟢 Active |
 | **`VC01`** | Windows 10 (Standalone Victim) | Sysmon (`1`, `11`, `13`), PowerShell Operational (`4104`), reverted to `VC01_Clean_Base` per hunt | 🟢 Active |
-| **
+| **`DC01`** | Windows Server 2022 (`corp.local`) | AD Security & Kerberos audit logs (`4624`, `4625`, `4768`, `4769`, `4662`) | ⚪ Staged (Phase 3) |
+| **`WS01`** | Windows 10 (Domain-Joined) | Domain workstation telemetry + Sysmon | ⚪ Staged (Phase 3) |
+
+</details>
+
+---
+
+## 🔄 Hunt-to-Rule Workflow
+
+Each new scenario is intentionally built to slip past earlier rules and follows the same loop:
+
+```text
+┌─────────────────┐   ┌─────────────────┐   ┌────────────────────┐
+│ 1. Revert VC01  │──▶│ 2. Run Attack   │──▶│ 3. Hunt Raw Logs   │
+└─────────────────┘   └─────────────────┘   └─────────┬──────────┘
+                                                      │
+                  ┌─────────────────────┐   ┌─────────▼──────────┐
+                  │ 5. Log Bugs & Notes │◀──│ 4. Write SPL & KQL │
+                  └─────────────────────┘   └────────────────────┘
+```
+
+---
+
+## 📂 Repository Blueprint
+
+Instead of maintaining a manual index here, every hunt is self-contained inside **`daily-hunts/`** (with future folders added as new phases begin):
+
+```text
+detection-engineering-lab/
+├── README.md
+└── daily-hunts/
+    └── <day-XX-attack-scenario>/
+        ├── README.md     # Attack summary, MITRE mapping, raw Splunk findings, SPL/KQL & mistake log
+        └── Images/       # Verified Splunk query results and key telemetry screenshots
+```
+
+*(Future phases will add `atomic-red-team/` and `active-directory/` following the same self-contained folder pattern.)*
+
+---
+
+## 🔍 What Every Hunt Writeup Covers
+
+Rather than publishing only final polished queries, each folder's `README.md` documents the full engineering process:
+
+* **Attack Summary & MITRE ATT&CK Mapping:** What ran on `VC01`, the relevant ATT&CK technique IDs, and why it bypassed earlier detections.
+* **Raw Splunk Telemetry:** Actual Event IDs, process chains, field quirks (such as PowerShell script blocks living in `Message` or Event ID collisions across log channels), and screenshots.
+* **Handwritten Detections:** Generic **SPL** (tested live in Splunk) and **KQL** rules without hardcoded filenames or hostnames.
+* **Mistakes & Tuning Notes:** An honest breakdown of SPL/KQL syntax bugs, evasion gaps (like renamed binaries caught via `OriginalFileName`), and false-positive trade-offs.
