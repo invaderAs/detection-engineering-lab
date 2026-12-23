@@ -25,4 +25,4 @@ Built on VMware Workstation Pro (`10.10.10.0/24` NAT network):
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | Fake System File in Temp & Registry Run Key Persistence | `T1036.005`, `T1547.001` | Sysmon, SPL, KQL | [View Writeup](daily-hunts/day-01-temp-dropper-run-key/) |
 | 02 | LOLBin Download (`certutil.exe`) & Scheduled Task Persistence | `T1105`, `T1053.005` | Sysmon, SPL, KQL | [View Writeup](daily-hunts/day-02-certutil-schtasks/) |
-
+| 03 | Encoded & Obfuscated PowerShell (`EventCode=1` & `4104`) | `T1059.001`, `T1027` | Sysmon, PowerShell 4104, SPL, KQL | [View Writeup](daily-hunts/day-03-encoded-powershell/) |
